@@ -2384,7 +2384,7 @@ public partial class MagickNETTests
                         Assert.True(formatInfo.CanWriteMultithreaded);
                         break;
                     case MagickFormat.Vips:
-                        Assert.True(formatInfo.SupportsMultipleFrames);
+                        Assert.False(formatInfo.SupportsMultipleFrames);
                         Assert.True(formatInfo.SupportsReading);
                         Assert.True(formatInfo.CanReadMultithreaded);
                         Assert.True(formatInfo.SupportsWriting);
