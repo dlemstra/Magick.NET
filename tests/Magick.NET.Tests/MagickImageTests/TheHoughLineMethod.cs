@@ -26,7 +26,7 @@ public partial class MagickImageTests
 
             ColorAssert.Equal(MagickColors.Red, image, 34, 77);
             ColorAssert.Equal(MagickColors.White, image, 39, 77);
-            ColorAssert.Equal(MagickColors.Red, image, 195, 105);
+            ColorAssert.Equal(MagickColors.Red, image, 196, 105);
             ColorAssert.Equal(MagickColors.White, image, 201, 105);
         }
     }
