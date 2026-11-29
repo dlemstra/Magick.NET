@@ -92,7 +92,10 @@ public partial class MagickNETTests
                     finally
                     {
                         if (path is not null)
+                        {
+                            ImageMagick.Environment.SetEnv("MAGICK_CONFIGURE_PATH", null);
                             Cleanup.DeleteDirectory(path);
+                        }
                     }
                 });
             }
@@ -117,7 +120,10 @@ public partial class MagickNETTests
                     finally
                     {
                         if (path is not null)
+                        {
+                            ImageMagick.Environment.SetEnv("MAGICK_CONFIGURE_PATH", null);
                             Cleanup.DeleteDirectory(path);
+                        }
                     }
                 });
             }
