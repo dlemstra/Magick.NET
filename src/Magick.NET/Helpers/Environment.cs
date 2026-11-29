@@ -26,6 +26,6 @@ internal static partial class Environment
     public static string? GetEnv(string name)
         => NativeEnvironment.GetEnv(name);
 
-    public static void SetEnv(string name, string value)
+    public static void SetEnv(string name, string? value)
         => NativeEnvironment.SetEnv(name, value);
 }

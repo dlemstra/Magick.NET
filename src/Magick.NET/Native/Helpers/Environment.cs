@@ -15,6 +15,6 @@ internal static partial class Environment
         [Cleanup]
         public static partial string? GetEnv(string name);
 
-        public static partial void SetEnv(string name, string value);
+        public static partial void SetEnv(string name, string? value);
     }
 }
