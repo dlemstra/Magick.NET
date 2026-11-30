@@ -2,8 +2,8 @@
 // Licensed under the Apache License, Version 2.0.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using ImageMagick;
 using ImageMagick.Formats;
 using Xunit;
@@ -268,7 +268,7 @@ public partial class MagickImageTests
             [Fact]
             public void ShouldThrowIOExceptionWhenStreamWriteFailsForWritableFormats()
             {
-                var skippedFormats = new[]
+                var skippedFormats = new List<MagickFormat>
                 {
                     MagickFormat.Clipboard,
                     MagickFormat.Null,
@@ -276,6 +276,22 @@ public partial class MagickImageTests
                     /* Takes a long time before reporting a failure */
                     MagickFormat.Pocketmod,
                 };
+
+                if (TestRuntime.IsMacOS)
+                {
+                    /* These formats need ffmpeg */
+                    skippedFormats.Add(MagickFormat.APng);
+                    skippedFormats.Add(MagickFormat.Flv);
+                    skippedFormats.Add(MagickFormat.M2v);
+                    skippedFormats.Add(MagickFormat.M4v);
+                    skippedFormats.Add(MagickFormat.Mkv);
+                    skippedFormats.Add(MagickFormat.Mov);
+                    skippedFormats.Add(MagickFormat.Mp4);
+                    skippedFormats.Add(MagickFormat.Mpeg);
+                    skippedFormats.Add(MagickFormat.Mpg);
+                    skippedFormats.Add(MagickFormat.WebM);
+                    skippedFormats.Add(MagickFormat.Wmv);
+                }
 
                 using var image = new MagickImage(MagickColors.Transparent, 64, 64);
 
