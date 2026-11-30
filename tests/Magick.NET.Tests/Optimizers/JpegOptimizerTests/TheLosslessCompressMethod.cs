@@ -100,6 +100,32 @@ public partial class JpegOptimizerTests
         public class WithStream : TheLosslessCompressMethod
         {
             [Fact]
+            public void ShouldThrowExceptionWhenStreamReadFails()
+            {
+                using var memoryStream = new MemoryStream(new byte[1]);
+                using var stream = new ReadExceptionStream(memoryStream);
+
+                Assert.Throws<MagickCorruptImageErrorException>(() => Optimizer.LosslessCompress(stream));
+            }
+
+            [Fact]
+            public void ShouldThrowExceptionWhenStreamReadFailsDuringMarker()
+            {
+                var data = new byte[20006];
+                data[0] = 0xff;
+                data[1] = 0xd8;
+                data[2] = 0xff;
+                data[3] = 0xe1;
+                data[4] = 0x4e;
+                data[5] = 0x22;
+
+                using var memoryStream = new MemoryStream(data);
+                using var stream = new ReadExceptionStream(memoryStream, failurePosition: 16384);
+
+                Assert.Throws<MagickCorruptImageErrorException>(() => Optimizer.LosslessCompress(stream));
+            }
+
+            [Fact]
             public void ShouldThrowExceptionWhenStreamIsNull()
                 => Assert.Throws<ArgumentNullException>("stream", () => Optimizer.LosslessCompress((Stream)null!));
 

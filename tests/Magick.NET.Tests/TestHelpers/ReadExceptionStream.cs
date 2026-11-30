@@ -8,13 +8,19 @@ namespace Magick.NET.Tests;
 
 internal sealed class ReadExceptionStream : TestStream
 {
-    public ReadExceptionStream(Stream innerStream)
+    private readonly long _failurePosition;
+
+    public ReadExceptionStream(Stream innerStream, long failurePosition = 0)
       : base(innerStream, true)
     {
+        _failurePosition = failurePosition;
     }
 
     public override int Read(byte[] buffer, int offset, int count)
     {
+        if (Position < _failurePosition)
+            return base.Read(buffer, offset, count);
+
         throw new InvalidOperationException();
     }
 }
