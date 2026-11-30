@@ -3,6 +3,7 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using ImageMagick;
 using ImageMagick.Formats;
 using Xunit;
@@ -264,6 +265,43 @@ public partial class MagickImageTests
 
         public class WithStreamAndMagickFormat
         {
+            [Fact]
+            public void ShouldThrowIOExceptionWhenStreamWriteFailsForWritableFormats()
+            {
+                var skippedFormats = new[]
+                {
+                    MagickFormat.Clipboard,
+                    MagickFormat.Null,
+
+                    /* Takes a long time before reporting a failure */
+                    MagickFormat.Pocketmod,
+                };
+
+                using var image = new MagickImage(MagickColors.Transparent, 64, 64);
+
+                using var memStream = new MemoryStream();
+                using var stream = new WriteExceptionStream(memStream);
+                foreach (var format in MagickNET.SupportedFormats)
+                {
+                    if (!format.SupportsWriting)
+                        continue;
+
+                    if (skippedFormats.Contains(format.Format))
+                        continue;
+
+                    try
+                    {
+                        image.Write(stream, format.Format);
+                    }
+                    catch (MagickErrorException)
+                    {
+                        continue;
+                    }
+
+                    Assert.Fail($"Expected exception for {format.Format}.");
+                }
+            }
+
             [Fact]
             public void ShouldThrowExceptionWhenStreamIsNull()
             {
