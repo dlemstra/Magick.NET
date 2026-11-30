@@ -71,8 +71,9 @@ internal sealed class PooledByteArray : IDisposable
 
     public byte[] ToUnpooledArray(int length)
     {
-        Array.Resize(ref _bytes, length);
-        return _bytes;
+        var result = new byte[length];
+        Buffer.BlockCopy(_bytes, 0, result, 0, length);
+        return result;
     }
 #endif
 }
