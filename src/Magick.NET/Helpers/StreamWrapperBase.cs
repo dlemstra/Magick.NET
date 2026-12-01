@@ -12,9 +12,9 @@ internal unsafe abstract class StreamWrapperBase : IDisposable
     private const int BufferSize = 8192;
 
     private readonly PooledByteArray _buffer;
-    private readonly GCHandle _handle;
     private readonly byte* _bufferStart;
     private readonly long _streamStart;
+    private GCHandle _handle;
 
     protected StreamWrapperBase(Stream stream)
     {
@@ -37,7 +37,9 @@ internal unsafe abstract class StreamWrapperBase : IDisposable
 
     public void Dispose()
     {
-        _handle.Free();
+        if (_handle.IsAllocated)
+            _handle.Free();
+
         _buffer.Dispose();
     }
 
