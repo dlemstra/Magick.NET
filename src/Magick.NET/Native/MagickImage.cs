@@ -155,7 +155,7 @@ public partial class MagickImage
         public partial bool HasAlpha_Get();
 
         [Throws]
-        public partial bool HasAlpha_Set(bool value);
+        public partial void HasAlpha_Set(bool value);
 
         public partial nuint Height_Get();
 
