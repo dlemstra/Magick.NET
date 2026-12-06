@@ -17,7 +17,7 @@ public partial class MagickImageTests
             using var original = image.Clone();
             image.Wave();
 
-            Assert.InRange(original.Compare(image, ErrorMetric.RootMeanSquared), 0.62619, 0.62623);
+            Assert.InRange(original.Compare(image, ErrorMetric.RootMeanSquared), 0.50842, 0.50848);
         }
     }
 }

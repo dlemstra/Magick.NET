@@ -31,12 +31,12 @@ public partial class MagickImageTests
             image.WhiteBalance(new Percentage(70));
 
 #if Q8
-            ColorAssert.Equal(new MagickColor("#00a13b"), image, 45, 25);
+            ColorAssert.Equal(new MagickColor("#00aaff"), image, 45, 25);
 #elif Q16
-            ColorAssert.Equal(new MagickColor("#0000a1fd3c35"), image, 45, 25);
+            ColorAssert.Equal(new MagickColor("#0000aae5ffff"), image, 45, 25);
 #else
             image.Clamp();
-            ColorAssert.Equal(new MagickColor("#0000a1fd3c35"), image, 45, 25);
+            ColorAssert.Equal(new MagickColor("#0000aae4ffff"), image, 45, 25);
 #endif
         }
     }

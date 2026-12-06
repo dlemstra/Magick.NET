@@ -70,7 +70,7 @@ public partial class UnsafePixelCollectionTests
             using var image = new MagickImage(Files.ImageMagickJPG);
             using var pixels = image.GetPixelsUnsafe();
 
-            Assert.Throws<MagickResourceLimitErrorException>(() => pixels.ToByteArray(new MagickGeometry(1, 2, 3, 4), string.Empty));
+            Assert.Throws<MagickOptionErrorException>(() => pixels.ToByteArray(new MagickGeometry(1, 2, 3, 4), string.Empty));
         }
 
         [Fact]
@@ -113,7 +113,7 @@ public partial class UnsafePixelCollectionTests
             using var image = new MagickImage(Files.ImageMagickJPG);
             using var pixels = image.GetPixelsUnsafe();
 
-            Assert.Throws<MagickResourceLimitErrorException>(() => pixels.ToByteArray(string.Empty));
+            Assert.Throws<MagickOptionErrorException>(() => pixels.ToByteArray(string.Empty));
         }
 
         [Fact]

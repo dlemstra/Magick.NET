@@ -23,16 +23,17 @@ public partial class MagickImageTests
 
             Assert.NotNull(red);
 
-            Assert.Equal(8U, red.Depth);
             Assert.InRange(red.Entropy, 0.98, 0.99);
             Assert.InRange(red.Kurtosis, -1.90, -1.89);
             Assert.Equal(0, red.Minimum);
             Assert.InRange(red.Skewness, 0.32, 0.33);
 #if Q8
+            Assert.Equal(7U, red.Depth);
             Assert.Equal(2, red.Maximum);
             Assert.InRange(red.Mean, 0.83, 0.84);
             Assert.InRange(red.StandardDeviation, 0.98, 0.99);
 #else
+            Assert.Equal(8U, red.Depth);
             Assert.Equal(514, red.Maximum);
             Assert.InRange(red.Mean, 215.79, 215.80);
             Assert.InRange(red.StandardDeviation, 253.68, 253.69);
@@ -46,7 +47,7 @@ public partial class MagickImageTests
             var statistics = image.Statistics(Channels.Red);
 
             Assert.NotNull(statistics);
-            Assert.Equal(new[] { PixelChannel.Red, PixelChannel.Composite }, statistics.Channels);
+            Assert.Equal([PixelChannel.Red, PixelChannel.Composite], statistics.Channels);
 
             var red = statistics.GetChannel(PixelChannel.Red);
 
