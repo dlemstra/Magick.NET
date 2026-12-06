@@ -1,7 +1,7 @@
 # Libraries
-Magick.Native [cd6c9d6270250505bf7e7acb37a1c195a463fe85](https://github.com/dlemstra/Magick.Native/commit/cd6c9d6270250505bf7e7acb37a1c195a463fe85) is build with the following libraries:
+Magick.Native [fe2ad7b87846e770cbef6120594737ef2784535d](https://github.com/dlemstra/Magick.Native/commit/fe2ad7b87846e770cbef6120594737ef2784535d) is build with the following libraries:
 
-- ImageMagick 7.1.2-37 (Beta) (2026-11-28) (https://github.com/ImageMagick/ImageMagick/tree/35b2b1d1e0a9251d6bf01dc9d078f8001d6cd3a7)
+- ImageMagick 7.1.2-37 (Beta) (2026-12-06) (https://github.com/ImageMagick/ImageMagick/tree/043473b97e8e2d8986ecd00cac0a5c9cdbeba21f)
 - aom 3.15.3 (2026-10-30) (https://github.com/ImageMagick/aom/tree/ba117e742558a0565672ab9fc675e78789070ba6)
 - brotli 1.2.1 (2026-10-21) (https://github.com/ImageMagick/brotli/tree/62877063ab55b3494bdee9d1239156754aed6413)
 - libbzip2 1.0.8 (2019-07-13) (https://github.com/ImageMagick/bzip2/tree/abffe764f875f71d051efb19d4c83139375f82d7)
@@ -9,7 +9,7 @@ Magick.Native [cd6c9d6270250505bf7e7acb37a1c195a463fe85](https://github.com/dlem
 - libcroco 0.6.13 (2019-04-06) (https://github.com/ImageMagick/croco/tree/178785cdc6faecad555a4e6fe4fda2b625046e8e)
 - libde265 1.1.3 (2026-09-14) (https://github.com/ImageMagick/de265/tree/5a0bf9f624d810de6af20e41ac3cfd92bf7de508)
 - openexr 3.5.5 (2026-11-23) (https://github.com/ImageMagick/exr/tree/867a34b478227ff8d52aed47ee7dce933eb265d8)
-- libffi 3.8.1 (2026-11-14) (https://github.com/ImageMagick/ffi/tree/87567b988d0da8b48bf6b0547698e04650639263)
+- libffi 3.8.3 (2026-12-04) (https://github.com/ImageMagick/ffi/tree/662eeec64bf7ae658cee7a31f0b05d75c0b3c913)
 - fontconfig 2.18.4 (2026-11-18) (https://github.com/ImageMagick/fontconfig/tree/3625ade71143eab617de9fb595ab5c8452684cc1)
 - freetype 2.15.0 (2026-10-11) (https://github.com/ImageMagick/freetype/tree/c872866d7b45c6926d82a636c3f9055472e6c334)
 - fribidi 1.0.18 (2026-10-29) (https://github.com/ImageMagick/fribidi/tree/a51f6765d9bfafab1f7bd3f5f507ccf1eac6be6b)
@@ -23,7 +23,7 @@ Magick.Native [cd6c9d6270250505bf7e7acb37a1c195a463fe85](https://github.com/dlem
 - libjxl 0.13.0 (2026-11-11) (https://github.com/ImageMagick/jpeg-xl/tree/d00b49945f904423b987220b2b2db3f9bb5af825)
 - lcms 2.20.0 (2026-10-31) (https://github.com/ImageMagick/lcms/tree/bd5d9d288646a9c8ba2d9fba965bb53f331b67bf)
 - liblqr 0.4.2 (2012-12-04) (https://github.com/ImageMagick/lqr/tree/a2e9e8b5b41bf0569f51482707a12d354a086f3a)
-- liblzma 5.8.4 (2026-09-09) (https://github.com/ImageMagick/lzma/tree/131e9a49425f51b8dd8710c57fbaa527baed3989)
+- liblzma 5.8.5 (2026-12-03) (https://github.com/ImageMagick/lzma/tree/68bc9245a921422c7000be4d2fa8f1b949773efc)
 - openh264 2.7.0 (2026-10-22) (https://github.com/ImageMagick/openh264/tree/8f7d29ca929a6b66682c0a5889a62a68c0cfa486)
 - openjpeg 2.5.4 (2025-09-20) (https://github.com/ImageMagick/openjpeg/tree/97ce1d10749b1a02d657eae491e80c572ca183b2)
 - openjph 0.33.0 (2026-11-01) (https://github.com/ImageMagick/openjph/tree/6aa992bce2f4fbaa16bde4e5976ff2dfd70c43c5)
