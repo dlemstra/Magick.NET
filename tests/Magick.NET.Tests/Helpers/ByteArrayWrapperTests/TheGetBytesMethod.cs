@@ -13,6 +13,26 @@ public partial class ByteArrayWrapperTests
     public class TheGetBytesMethod
     {
         [Fact]
+        public unsafe void ShouldReturnCopyOfWrittenBytes()
+        {
+            using var wrapper = new ByteArrayWrapper();
+
+            var buffer = new byte[] { 1, 2, 3 };
+            fixed (byte* p = buffer)
+            {
+                wrapper.Write((IntPtr)p, (UIntPtr)buffer.Length, IntPtr.Zero);
+                var bytes = wrapper.GetBytes();
+
+                buffer[0] = 42;
+                wrapper.Seek(0, (IntPtr)SeekOrigin.Begin, IntPtr.Zero);
+                wrapper.Write((IntPtr)p, (UIntPtr)1, IntPtr.Zero);
+
+                Assert.Equal(new byte[] { 1, 2, 3 }, bytes);
+                Assert.Equal(new byte[] { 42, 2, 3 }, wrapper.GetBytes());
+            }
+        }
+
+        [Fact]
         public unsafe void ShouldOnlyReturnTheWrittenBytes()
         {
             using var wrapper = new ByteArrayWrapper();
