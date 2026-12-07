@@ -1,7 +1,7 @@
 # Libraries
-Magick.Native [fe2ad7b87846e770cbef6120594737ef2784535d](https://github.com/dlemstra/Magick.Native/commit/fe2ad7b87846e770cbef6120594737ef2784535d) is build with the following libraries:
+Magick.Native [98779fb8702a8e7d34bb9da1b9c511b9b5e97166](https://github.com/dlemstra/Magick.Native/commit/98779fb8702a8e7d34bb9da1b9c511b9b5e97166) is build with the following libraries:
 
-- ImageMagick 7.1.2-37 (Beta) (2026-12-06) (https://github.com/ImageMagick/ImageMagick/tree/043473b97e8e2d8986ecd00cac0a5c9cdbeba21f)
+- ImageMagick 7.1.2-37 (2026-12-06) (https://github.com/ImageMagick/ImageMagick/tree/7f2697b5372ddd9ee47a8ee9ddedfa996090b07f)
 - aom 3.15.3 (2026-10-30) (https://github.com/ImageMagick/aom/tree/ba117e742558a0565672ab9fc675e78789070ba6)
 - brotli 1.2.1 (2026-10-21) (https://github.com/ImageMagick/brotli/tree/62877063ab55b3494bdee9d1239156754aed6413)
 - libbzip2 1.0.8 (2019-07-13) (https://github.com/ImageMagick/bzip2/tree/abffe764f875f71d051efb19d4c83139375f82d7)
