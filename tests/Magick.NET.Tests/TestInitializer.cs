@@ -1,6 +1,7 @@
 ﻿// Copyright Dirk Lemstra https://github.com/dlemstra/Magick.NET.
 // Licensed under the Apache License, Version 2.0.
 
+using System;
 using System.IO;
 using System.Xml;
 using ImageMagick;
@@ -14,6 +15,13 @@ namespace Magick.NET.Tests;
 
 public static class TestInitializer
 {
+    public static MagickFormat DisabledFormat { get; } = new Random().Next(2) == 0 ? MagickFormat.Palm : MagickFormat.Sun;
+
+    public static MagickFormat DisabledModule => DisabledFormat == MagickFormat.Palm ? MagickFormat.Sun : MagickFormat.Palm;
+
+    public static bool IsDisabledModuleFormat(MagickFormat format)
+        => format == DisabledModule || (DisabledModule == MagickFormat.Sun && format == MagickFormat.Ras);
+
 #if NETCOREAPP
     [ModuleInitializer]
     public static void InitializeModule()
@@ -42,7 +50,7 @@ public static class TestInitializer
     }
 
     /// <summary>
-    /// Used by <see cref="MagickNETTests.ThePolicy.ShouldCauseAnExceptionWhenThePalmCoderIsDisabled"/>.
+    /// Used by <see cref="MagickNETTests.ThePolicy.ShouldCauseAnExceptionWhenTheCoderIsDisabled"/>.
     /// </summary>
     /// <param name="data">The current policy.</param>
     /// <returns>The new policy.</returns>
@@ -58,8 +66,8 @@ public static class TestInitializer
         var doc = new XmlDocument();
         doc.Load(reader);
 
-        SetPolicyRights(doc, "coder", "PALM", "none");
-        SetPolicyRights(doc, "module", "{SUN,JPEG}", "none");
+        SetPolicyRights(doc, "coder", DisabledFormat.ToString().ToUpperInvariant(), "none");
+        SetPolicyRights(doc, "module", "{" + DisabledModule.ToString().ToUpperInvariant() + ",JPEG}", "none");
         SetPolicyRights(doc, "module", "{JPEG}", "read | write");
 
         return doc.OuterXml;

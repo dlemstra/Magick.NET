@@ -209,7 +209,7 @@ public partial class MagickFormatInfoTests
 
             private static bool ShouldReport(MagickFormat format)
             {
-                if (IsDisabledThroughPolicy(format))
+                if (TestInitializer.IsDisabledModuleFormat(format))
                     return false;
 
                 if ((format == MagickFormat.Clipboard || format == MagickFormat.Emf || format == MagickFormat.Wmf) && !Runtime.IsWindows)
@@ -217,12 +217,6 @@ public partial class MagickFormatInfoTests
 
                 return true;
             }
-
-            /// <summary>
-            /// Disabled with <see cref="TestInitializer.ModifyPolicy(string)"/>.
-            /// </summary>
-            private static bool IsDisabledThroughPolicy(MagickFormat format)
-                => format == MagickFormat.Sun || format == MagickFormat.Ras;
         }
     }
 }

@@ -28,11 +28,12 @@ public partial class MagickNETTests
         public void ShouldContainTheCorrectNumberOfFormats()
         {
             var formatsCount = MagickNET.SupportedFormats.Count;
+            var disabledFormatsCount = TestInitializer.DisabledModule == MagickFormat.Sun ? 2 : 1;
 
             if (Runtime.IsWindows)
-                Assert.Equal(282, formatsCount);
+                Assert.Equal(284 - disabledFormatsCount, formatsCount);
             else
-                Assert.Equal(279, formatsCount);
+                Assert.Equal(281 - disabledFormatsCount, formatsCount);
         }
 
         [Fact]
@@ -233,6 +234,7 @@ public partial class MagickNETTests
                 MagickFormat.R,
                 MagickFormat.RadialGradient,
                 MagickFormat.Raf,
+                MagickFormat.Ras,
                 MagickFormat.Raw,
                 MagickFormat.Rgb,
                 MagickFormat.Rgb565,
@@ -259,6 +261,7 @@ public partial class MagickNETTests
                 MagickFormat.Stegano,
                 MagickFormat.Sti,
                 MagickFormat.StrImg,
+                MagickFormat.Sun,
                 MagickFormat.Svg,
                 MagickFormat.Svgz,
                 MagickFormat.Text,
@@ -300,6 +303,8 @@ public partial class MagickNETTests
                 MagickFormat.Ycbcra,
                 MagickFormat.Yuv,
             ];
+
+            expectedFormats.RemoveAll(TestInitializer.IsDisabledModuleFormat);
 
             if (Runtime.IsWindows)
                 expectedFormats.AddRange([MagickFormat.Clipboard, MagickFormat.Emf, MagickFormat.Ftp, MagickFormat.Wmf]);
@@ -471,6 +476,7 @@ public partial class MagickNETTests
                 MagickFormat.Ptif,
                 MagickFormat.Qoi,
                 MagickFormat.R,
+                MagickFormat.Ras,
                 MagickFormat.Rgb,
                 MagickFormat.Rgba,
                 MagickFormat.Rgbo,
@@ -483,6 +489,7 @@ public partial class MagickNETTests
                 MagickFormat.Sixel,
                 MagickFormat.SparseColor,
                 MagickFormat.StrImg,
+                MagickFormat.Sun,
                 MagickFormat.Svg,
                 MagickFormat.Svgz,
                 MagickFormat.Tga,
@@ -515,6 +522,8 @@ public partial class MagickNETTests
                 MagickFormat.Ycbcra,
                 MagickFormat.Yuv,
             ];
+
+            expectedFormats.RemoveAll(TestInitializer.IsDisabledModuleFormat);
 
             if (Runtime.IsWindows)
                 expectedFormats.AddRange([MagickFormat.Clipboard]);
@@ -2548,14 +2557,14 @@ public partial class MagickNETTests
                 var formatInfo = MagickNET.SupportedFormats
                     .SingleOrDefault(f => f.Format == format);
 
+                if (TestInitializer.IsDisabledModuleFormat(format))
+                {
+                    FormatShouldNotBeSupported(format, formatInfo);
+                    continue;
+                }
+
                 switch (format)
                 {
-                    // These formats are disabled by the policy in our unit test environment.
-                    // They are supported by ImageMagick, but not in our unit tests.
-                    case MagickFormat.Sun:
-                    case MagickFormat.Ras:
-                        FormatShouldNotBeSupported(format, formatInfo);
-                        break;
                     case MagickFormat.Clipboard:
                     case MagickFormat.Emf:
                     case MagickFormat.Wmf:
