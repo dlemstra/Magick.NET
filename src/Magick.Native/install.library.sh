@@ -11,7 +11,11 @@ downloadAsset() {
     gh release download "$version" --repo "dlemstra/Magick.Native" --pattern "$pattern" --dir "$targetFolder" --clobber
 
     local zipFile=$targetFolder/$1
-    unzip -oq "$zipFile" -d $targetFolder
+    if [[ "$(uname -s)" =~ ^(CYGWIN|MINGW|MSYS) ]]; then
+        7z x -y "$zipFile" -o $targetFolder
+    else
+        unzip -oq "$zipFile" -d $targetFolder
+    fi
     rm -f "$zipFile"
 }
 
