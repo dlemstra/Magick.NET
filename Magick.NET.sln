@@ -138,7 +138,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "windows", "windows", "{BE60
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "linux-x64", "linux-x64", "{C4C8ACAC-0081-49E7-A20B-06DB39A98EB3}"
 	ProjectSection(SolutionItems) = preProject
-		build\linux-x64\Dockerfile = build\linux-x64\Dockerfile
 		build\linux-x64\install.dependencies.sh = build\linux-x64\install.dependencies.sh
 	EndProjectSection
 EndProject
@@ -188,7 +187,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "linux-arm64", "linux-arm64"
 	ProjectSection(SolutionItems) = preProject
 		build\linux-arm64\build.cmd = build\linux-arm64\build.cmd
 		build\linux-arm64\build.openmp.cmd = build\linux-arm64\build.openmp.cmd
-		build\linux-arm64\Dockerfile = build\linux-arm64\Dockerfile
 		build\linux-arm64\install.dependencies.sh = build\linux-arm64\install.dependencies.sh
 		build\linux-arm64\run.cmd = build\linux-arm64\run.cmd
 		build\linux-arm64\run.openmp.cmd = build\linux-arm64\run.openmp.cmd
