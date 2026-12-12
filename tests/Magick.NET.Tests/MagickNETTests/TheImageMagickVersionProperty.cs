@@ -14,7 +14,7 @@ public partial class MagickNETTests
         [Fact]
         public void ShouldReturnTheCorrectValue()
         {
-            var version = "7.1.2-37";
+            var version = "7.1.2-38 (Beta)";
             var architecture = Runtime.IsWindows
                 ? Runtime.Is64Bit ? Runtime.Architecture == Architecture.Arm64 ? "arm64" : "x64" : "x86"
                 : Runtime.Architecture == Architecture.Arm64 ? "aarch64" : "x86_64";
@@ -25,7 +25,7 @@ public partial class MagickNETTests
 #else
             var quantum = "Q16-HDRI";
 #endif
-            Assert.Equal($"ImageMagick {version} {quantum} {architecture} 7f2697b53:20261206 https://imagemagick.org", MagickNET.ImageMagickVersion);
+            Assert.Equal($"ImageMagick {version} {quantum} {architecture} c6056e13f:20261211 https://imagemagick.org", MagickNET.ImageMagickVersion);
         }
     }
 }
