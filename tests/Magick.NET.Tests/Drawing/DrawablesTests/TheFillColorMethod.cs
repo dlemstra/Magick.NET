@@ -38,6 +38,7 @@ public partial class DrawablesTests
             using var image = new MagickImage("xc:purple", 90, 40);
             image.ColorSpace = ColorSpace.CMYK;
 
+            // Magick.Native changes this color in PixelWand_Create
             var trueBlack = new MagickColor(
                 (QuantumType)(Quantum.Max * 0.75),
                 (QuantumType)(Quantum.Max * 0.68),
