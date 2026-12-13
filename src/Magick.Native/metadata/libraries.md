@@ -1,7 +1,7 @@
 # Libraries
-Magick.Native [d30717dfcbdbcfd00f0250aef6b49a5a17ab78d3](https://github.com/dlemstra/Magick.Native/commit/d30717dfcbdbcfd00f0250aef6b49a5a17ab78d3) is build with the following libraries:
+Magick.Native [bb6d55ed80e2cf943f36f7b91089ea5b20cbc97e](https://github.com/dlemstra/Magick.Native/commit/bb6d55ed80e2cf943f36f7b91089ea5b20cbc97e) is build with the following libraries:
 
-- ImageMagick 7.1.2-38 (Beta) (2026-12-11) (https://github.com/ImageMagick/ImageMagick/tree/c6056e13fc54bf29168b13464ec668e38b7372d6)
+- ImageMagick 7.1.2-38 (Beta) (2026-12-13) (https://github.com/ImageMagick/ImageMagick/tree/2de4aad3fa84e2eecd442b3b5bd4f4f6361e8710)
 - aom 3.15.3 (2026-10-30) (https://github.com/ImageMagick/aom/tree/ba117e742558a0565672ab9fc675e78789070ba6)
 - brotli 1.2.1 (2026-10-21) (https://github.com/ImageMagick/brotli/tree/62877063ab55b3494bdee9d1239156754aed6413)
 - libbzip2 1.0.8 (2019-07-13) (https://github.com/ImageMagick/bzip2/tree/abffe764f875f71d051efb19d4c83139375f82d7)
@@ -32,7 +32,7 @@ Magick.Native [d30717dfcbdbcfd00f0250aef6b49a5a17ab78d3](https://github.com/dlem
 - libpng 1.6.59 (2026-09-28) (https://github.com/ImageMagick/png/tree/1ccb8b78643c7ad5360f00719a1e952ce0be7a53)
 - libraqm 0.11.0 (2026-07-23) (https://github.com/ImageMagick/raqm/tree/a699b8b7838acb4ac8d5891f42ecf3d84a00a9ad)
 - libraw 0.22.3 (2026-10-26) (https://github.com/ImageMagick/raw/tree/71399d76efc3fa915bf3fb01ddede994b549a80a)
-- librsvg 2.40.20 (2017-12-15) (https://github.com/ImageMagick/rsvg/tree/227ecf724e7b972efab84cf654aae23c981bc548)
+- librsvg 2.40.21 (2020-02-26) (https://github.com/ImageMagick/rsvg/tree/3184faabd9aba9de966bd9b685aceddd25b1b9e5)
 - libtiff 4.7.2 (2026-06-26) (https://github.com/ImageMagick/tiff/tree/3021cd03440ba6954f8bdf2b7ad4557a36092cd8)
 - libwebp 1.6.0 (2025-07-09) (https://github.com/ImageMagick/webp/tree/b981ef267195cb12f2cb97e4dd23e12a1323a4ce)
 - libxml2 2.15.4 (2026-09-01) (https://github.com/ImageMagick/xml/tree/3ba73c8312b7ac88adc1a2e62df13d0827e93a0f)
