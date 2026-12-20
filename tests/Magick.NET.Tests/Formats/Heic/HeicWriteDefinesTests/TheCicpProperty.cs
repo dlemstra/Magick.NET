@@ -17,7 +17,7 @@ public partial class HeicWriteDefinesTests
         public void ShouldSetTheDefine(string value)
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new HeicWriteDefines
+            image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
             {
                 Cicp = value,
             });
@@ -31,7 +31,7 @@ public partial class HeicWriteDefinesTests
         public void ShouldNotSetTheDefineWhenNullOrEmpty(string? value)
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new HeicWriteDefines
+            image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
             {
                 Cicp = value,
             });

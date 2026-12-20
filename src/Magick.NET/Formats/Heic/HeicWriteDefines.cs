@@ -7,10 +7,19 @@ using System.Collections.Generic;
 namespace ImageMagick.Formats;
 
 /// <summary>
-/// Class for defines that are used when a <see cref="MagickFormat.Heic"/> image is written.
+/// Class for defines that are used when a HEIC, HEIF, or AVIF image is written.
 /// </summary>
 public sealed class HeicWriteDefines : IWriteDefines
 {
+    private static readonly List<MagickFormat> AllowedFormats = [MagickFormat.Heic, MagickFormat.Heif, MagickFormat.Avif];
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HeicWriteDefines"/> class.
+    /// </summary>
+    /// <param name="format">The HEIC, HEIF, or AVIF format.</param>
+    public HeicWriteDefines(MagickFormat format = MagickFormat.Heic)
+        => Format = CheckFormat(format);
+
     /// <summary>
     /// Gets or sets the chroma parameter (heic:chroma).
     /// </summary>
@@ -37,8 +46,7 @@ public sealed class HeicWriteDefines : IWriteDefines
     /// <summary>
     /// Gets the format where the defines are for.
     /// </summary>
-    public MagickFormat Format
-        => MagickFormat.Heic;
+    public MagickFormat Format { get; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the source CICP color information should be preserved (heic:preserve-cicp).
@@ -66,27 +74,35 @@ public sealed class HeicWriteDefines : IWriteDefines
         {
             var chroma = GetChroma();
             if (chroma is not null)
-                yield return new MagickDefine(Format, "chroma", chroma);
+                yield return new MagickDefine(MagickFormat.Heic, "chroma", chroma);
 
             var chromaDownsampling = GetChromaDownsampling();
             if (chromaDownsampling is not null)
-                yield return new MagickDefine(Format, "chroma-downsampling", chromaDownsampling);
+                yield return new MagickDefine(MagickFormat.Heic, "chroma-downsampling", chromaDownsampling);
 
             if (Cicp?.Length > 0)
-                yield return new MagickDefine(Format, "cicp", Cicp);
+                yield return new MagickDefine(MagickFormat.Heic, "cicp", Cicp);
 
             if (Clli?.Length > 0)
-                yield return new MagickDefine(Format, "clli", Clli);
+                yield return new MagickDefine(MagickFormat.Heic, "clli", Clli);
 
             if (PreserveCicp.HasValue)
-                yield return new MagickDefine(Format, "preserve-cicp", PreserveCicp.Value);
+                yield return new MagickDefine(MagickFormat.Heic, "preserve-cicp", PreserveCicp.Value);
 
             if (PreserveClli.HasValue)
-                yield return new MagickDefine(Format, "preserve-clli", PreserveClli.Value);
+                yield return new MagickDefine(MagickFormat.Heic, "preserve-clli", PreserveClli.Value);
 
             if (Speed.HasValue)
-                yield return new MagickDefine(Format, "speed", Speed.Value);
+                yield return new MagickDefine(MagickFormat.Heic, "speed", Speed.Value);
         }
+    }
+
+    private static MagickFormat CheckFormat(MagickFormat format)
+    {
+        if (!AllowedFormats.Contains(format))
+            throw new ArgumentException("The specified format is not a HEIC, HEIF, or AVIF format.", nameof(format));
+
+        return format;
     }
 
     private string? GetChroma()

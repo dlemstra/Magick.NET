@@ -19,7 +19,7 @@ public partial class HeicWriteDefinesTests
             foreach (var value in Enum.GetValues(typeof(HeicChromaDownsampling)).OfType<HeicChromaDownsampling>())
             {
                 using var image = new MagickImage();
-                image.Settings.SetDefines(new HeicWriteDefines
+                image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
                 {
                     ChromaDownsampling = value,
                 });
@@ -43,7 +43,7 @@ public partial class HeicWriteDefinesTests
         public void ShouldNotSetTheDefineWhenNull()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new HeicWriteDefines
+            image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
             {
                 ChromaDownsampling = null,
             });

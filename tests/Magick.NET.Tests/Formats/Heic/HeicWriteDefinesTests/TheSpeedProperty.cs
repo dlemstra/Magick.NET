@@ -18,7 +18,7 @@ public partial class HeicWriteDefinesTests
         public void ShouldSetTheDefine(int value, string expected)
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new HeicWriteDefines
+            image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
             {
                 Speed = value,
             });
@@ -30,7 +30,7 @@ public partial class HeicWriteDefinesTests
         public void ShouldNotSetTheDefineWhenNull()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new HeicWriteDefines
+            image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
             {
                 Speed = null,
             });

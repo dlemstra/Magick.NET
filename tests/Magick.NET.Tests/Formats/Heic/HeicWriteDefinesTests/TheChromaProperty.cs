@@ -19,7 +19,7 @@ public partial class HeicWriteDefinesTests
             foreach (var value in Enum.GetValues(typeof(HeicChroma)).OfType<HeicChroma>())
             {
                 using var image = new MagickImage();
-                image.Settings.SetDefines(new HeicWriteDefines
+                image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
                 {
                     Chroma = value,
                 });
@@ -43,7 +43,7 @@ public partial class HeicWriteDefinesTests
         public void ShouldNotSetTheDefineWhenNull()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new HeicWriteDefines
+            image.Settings.SetDefines(new HeicWriteDefines(MagickFormat.Avif)
             {
                 Chroma = null,
             });
