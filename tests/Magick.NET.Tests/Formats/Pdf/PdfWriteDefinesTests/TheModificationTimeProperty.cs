@@ -16,7 +16,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldSetTheDefineWhenValueIsSet()
         {
             using var image = new MagickImage(MagickColors.Magenta, 1, 1);
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 ModificationTime = new DateTime(2000, 1, 2, 3, 4, 5, DateTimeKind.Utc),
             });
@@ -28,7 +28,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldNotSetTheDefineWhenValueIsNotSet()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 ModificationTime = null,
             });

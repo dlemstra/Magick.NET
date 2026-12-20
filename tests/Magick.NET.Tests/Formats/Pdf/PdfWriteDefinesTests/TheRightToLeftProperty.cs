@@ -15,7 +15,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldSetTheDefine()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 RightToLeft = true,
             });
@@ -29,7 +29,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldNotSetTheDefine(bool? value)
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 RightToLeft = value,
             });

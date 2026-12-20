@@ -15,7 +15,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldSetTheDefineWhenValueIsSet()
         {
             using var image = new MagickImage(MagickColors.Magenta, 1, 1);
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 Thumbnail = true,
             });
@@ -27,7 +27,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldNotSetTheDefineWhenValueIsNotSet()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 Thumbnail = null,
             });

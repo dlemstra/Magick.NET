@@ -15,7 +15,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldSetTheDefine()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 NoIdentifier = true,
             });
@@ -27,7 +27,7 @@ public partial class PdfWriteDefinesTests
         public void ShouldNotSetTheDefineWhenSetToFalse()
         {
             using var image = new MagickImage();
-            image.Settings.SetDefines(new PdfWriteDefines
+            image.Settings.SetDefines(new PdfWriteDefines(MagickFormat.Pdfa)
             {
                 NoIdentifier = false,
             });
