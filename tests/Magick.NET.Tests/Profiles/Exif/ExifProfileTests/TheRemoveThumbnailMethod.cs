@@ -23,5 +23,19 @@ public partial class ExifProfileTests
             Assert.Equal(0U, profile.ThumbnailLength);
             Assert.Equal(0U, profile.ThumbnailOffset);
         }
+
+        [Fact]
+        public void ShouldRemoveTheThumbnailThatWasSet()
+        {
+            using var thumbnail = new MagickImage(MagickColors.Red, 20, 10);
+            var profile = new ExifProfile();
+
+            profile.SetThumbnail(thumbnail);
+            profile.RemoveThumbnail();
+
+            Assert.Equal(0U, profile.ThumbnailLength);
+            Assert.Equal(0U, profile.ThumbnailOffset);
+            Assert.Empty(profile.ToByteArray());
+        }
     }
 }
