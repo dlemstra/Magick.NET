@@ -17,15 +17,16 @@ internal sealed class ExifWriter
     public ExifWriter(ExifIfds allowedIfds)
         => _allowedIfds = allowedIfds;
 
-    public byte[]? Write(Collection<IExifValue> values)
+    public byte[]? Write(ExifData data)
     {
+        var values = data.Values;
         var ifdValues = GetPartValues(values, ExifIfds.Ifd0);
         var exifValues = GetPartValues(values, ExifIfds.Exif);
         var gpsValues = GetPartValues(values, ExifIfds.Gps);
 
         RemoveOffsetValues(ifdValues, ExifTag.SubIFDOffset, ExifTag.GPSIFDOffset);
 
-        if (ifdValues.Count == 0 && exifValues.Count == 0 && gpsValues.Count == 0)
+        if (ifdValues.Count == 0 && exifValues.Count == 0 && gpsValues.Count == 0 && data.ThumbnailData is null)
             return null;
 
         using var stream = new MemoryStream();
@@ -76,8 +77,8 @@ internal sealed class ExifWriter
             gpsValuesOffset = GetOffsetPositionAndSkipData(stream);
         }
 
-        var thumbnailOffset = BitConverter.GetBytes(0L);
-        stream.WriteBytes(thumbnailOffset);
+        var thumbnailOffset = stream.Position;
+        stream.WriteBytes(BitConverter.GetBytes(0L));
 
         WriteValues(stream, ifdValues);
 
@@ -96,6 +97,31 @@ internal sealed class ExifWriter
             WriteHeaders(stream, gpsValues);
             stream.WriteBytes(endOfLink);
             WriteValues(stream, gpsValues);
+        }
+
+        if (data.ThumbnailData is not null)
+        {
+            var thumbnailValues = new Collection<IExifValue>
+            {
+                new ExifShort(ExifTag.Compression) { Value = 6 },
+                new ExifRational(ExifTag.XResolution) { Value = new Rational(72) },
+                new ExifRational(ExifTag.YResolution) { Value = new Rational(72) },
+                new ExifShort(ExifTag.ResolutionUnit) { Value = 2 },
+                new ExifLong(ExifTag.JPEGInterchangeFormat),
+                new ExifLong(ExifTag.JPEGInterchangeFormatLength) { Value = data.ThumbnailLength },
+            };
+
+            WriteCurrentOffset(stream, thumbnailOffset);
+            WriteHeaders(stream, thumbnailValues);
+
+            // The offset of the data is the value of the second to last header.
+            var dataOffset = stream.Position - HeaderSize - 4;
+            stream.WriteBytes(endOfLink);
+            WriteValues(stream, thumbnailValues);
+
+            WriteCurrentOffset(stream, dataOffset);
+            data.ThumbnailOffset = (uint)stream.Position;
+            stream.WriteBytes(data.ThumbnailData);
         }
 
         return stream.ToArray();
