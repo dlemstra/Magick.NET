@@ -1,7 +1,7 @@
 # Libraries
-Magick.Native [bb6d55ed80e2cf943f36f7b91089ea5b20cbc97e](https://github.com/dlemstra/Magick.Native/commit/bb6d55ed80e2cf943f36f7b91089ea5b20cbc97e) is build with the following libraries:
+Magick.Native [22367c697dde55162053bfdd19eba0d18c0ce5ed](https://github.com/dlemstra/Magick.Native/commit/22367c697dde55162053bfdd19eba0d18c0ce5ed) is build with the following libraries:
 
-- ImageMagick 7.1.2-38 (Beta) (2026-12-13) (https://github.com/ImageMagick/ImageMagick/tree/2de4aad3fa84e2eecd442b3b5bd4f4f6361e8710)
+- ImageMagick 7.1.2-39 (Beta) (2026-12-25) (https://github.com/ImageMagick/ImageMagick/tree/fdc0dd980a719a347d401546044a43560a86cd15)
 - aom 3.15.3 (2026-10-30) (https://github.com/ImageMagick/aom/tree/ba117e742558a0565672ab9fc675e78789070ba6)
 - brotli 1.2.1 (2026-10-21) (https://github.com/ImageMagick/brotli/tree/62877063ab55b3494bdee9d1239156754aed6413)
 - libbzip2 1.0.8 (2019-07-13) (https://github.com/ImageMagick/bzip2/tree/abffe764f875f71d051efb19d4c83139375f82d7)
@@ -19,13 +19,13 @@ Magick.Native [bb6d55ed80e2cf943f36f7b91089ea5b20cbc97e](https://github.com/dlem
 - libheif 1.23.7 (2026-10-26) (https://github.com/ImageMagick/heif/tree/498042a72e805c50e5e84b57e15327f3cfdf6a63)
 - libhwy 1.4.0 (2026-04-23) (https://github.com/ImageMagick/highway/tree/e1a586af5be6358bb983ff608f9678a622209ca3)
 - imath 3.2.3 (2026-08-20) (https://github.com/ImageMagick/imath/tree/1ec391453dd33f3432018d3a266e3d177a705235)
-- libjpeg-turbo 3.2.1 (2026-10-27) (https://github.com/ImageMagick/jpeg-turbo/tree/9d19b46aaa956004d6792d8a4780b47199befd88)
+- libjpeg-turbo 3.2.2 (2026-12-17) (https://github.com/ImageMagick/jpeg-turbo/tree/3473c658856bc514f8f36896d8f193a7d9894b57)
 - libjxl 0.13.0 (2026-11-11) (https://github.com/ImageMagick/jpeg-xl/tree/d00b49945f904423b987220b2b2db3f9bb5af825)
 - lcms 2.20.0 (2026-10-31) (https://github.com/ImageMagick/lcms/tree/bd5d9d288646a9c8ba2d9fba965bb53f331b67bf)
 - liblqr 0.4.2 (2012-12-04) (https://github.com/ImageMagick/lqr/tree/a2e9e8b5b41bf0569f51482707a12d354a086f3a)
 - liblzma 5.8.5 (2026-12-03) (https://github.com/ImageMagick/lzma/tree/68bc9245a921422c7000be4d2fa8f1b949773efc)
 - openh264 2.7.0 (2026-10-22) (https://github.com/ImageMagick/openh264/tree/8f7d29ca929a6b66682c0a5889a62a68c0cfa486)
-- openjpeg 2.5.4 (2025-09-20) (https://github.com/ImageMagick/openjpeg/tree/97ce1d10749b1a02d657eae491e80c572ca183b2)
+- openjpeg 2.5.4 (2025-09-20) (https://github.com/ImageMagick/openjpeg/tree/b91e974586b5e57717b58416ebaa3e4e3ae8128f)
 - openjph 0.33.0 (2026-11-01) (https://github.com/ImageMagick/openjph/tree/6aa992bce2f4fbaa16bde4e5976ff2dfd70c43c5)
 - pango 1.45.3 (2020-06-22) (https://github.com/ImageMagick/pango/tree/0b1e4536e0005f3c36b523c17ea12322490efd45)
 - pixman 0.46.4 (2025-07-20) (https://github.com/ImageMagick/pixman/tree/f7b55a8d3c39380724da9fbdef72ad70be800efc)
