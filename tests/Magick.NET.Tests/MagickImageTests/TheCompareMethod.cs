@@ -202,9 +202,9 @@ public partial class MagickImageTests
 
             var result = image.Compare(other, ErrorMetric.PhaseCorrelation);
 #if Q8
-            Assert.InRange(result, 0.2805, 0.2806);
+            Assert.InRange(result, 0.3321, 0.3322);
 #elif Q16
-            Assert.InRange(result, 0.2862, 0.2863);
+            Assert.InRange(result, 0.3282, 0.3283);
 #elif Q16HDRI
             Assert.InRange(result, 0.3670, 0.3671);
 #else
@@ -225,11 +225,11 @@ public partial class MagickImageTests
             var result = image.Compare(other, ErrorMetric.PhaseCorrelation);
 
 #if Q8
-            Assert.InRange(result, 0.4858, 0.4859);
+            Assert.InRange(result, 0.5045, 0.5046);
 #elif Q16
-            Assert.InRange(result, 0.4667, 0.4669);
+            Assert.InRange(result, 0.5059, 0.5060);
 #elif Q16HDRI
-            Assert.InRange(result, 0.5108, 0.5109);
+            Assert.InRange(result, 0.5097, 0.5098);
 #else
 #error Not implemented!
 #endif

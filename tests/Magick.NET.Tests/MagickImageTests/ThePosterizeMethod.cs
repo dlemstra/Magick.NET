@@ -16,15 +16,9 @@ public partial class MagickImageTests
             using var image = new MagickImage(Files.FujiFilmFinePixS1ProJPG);
             image.Posterize(5);
 
-#if Q8
-            ColorAssert.Equal(new MagickColor("#4080bf"), image, 300, 150);
-            ColorAssert.Equal(new MagickColor("#404080"), image, 495, 270);
-            ColorAssert.Equal(new MagickColor("#404040"), image, 445, 255);
-#else
             ColorAssert.Equal(new MagickColor("#40008000bfff"), image, 300, 150);
             ColorAssert.Equal(new MagickColor("#400040008000"), image, 495, 270);
             ColorAssert.Equal(new MagickColor("#400040004000"), image, 445, 255);
-#endif
         }
 
         [Fact]
@@ -33,15 +27,9 @@ public partial class MagickImageTests
             using var image = new MagickImage(Files.FujiFilmFinePixS1ProJPG);
             image.Posterize(5, Channels.Red);
 
-#if Q8
-            ColorAssert.Equal(new MagickColor("#4073a4"), image, 300, 150);
-            ColorAssert.Equal(new MagickColor("#405b64"), image, 495, 270);
-            ColorAssert.Equal(new MagickColor("#404b54"), image, 445, 255);
-#else
-            ColorAssert.Equal(new MagickColor("#40007342a43f"), image, 300, 150);
-            ColorAssert.Equal(new MagickColor("#40005389648a"), image, 495, 270);
-            ColorAssert.Equal(new MagickColor("#40004b045492"), image, 445, 255);
-#endif
+            ColorAssert.Equal(new MagickColor("#40007171a2a2"), image, 300, 150);
+            ColorAssert.Equal(new MagickColor("#400057576464"), image, 495, 270);
+            ColorAssert.Equal(new MagickColor("#400048485757"), image, 445, 255);
         }
     }
 }

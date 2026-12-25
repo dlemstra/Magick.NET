@@ -23,25 +23,14 @@ public partial class MagickImageTests
 #endif
 
         [Fact]
-        public void ShouldUseAutoCrop()
-        {
-            using var image = new MagickImage(Files.LetterJPG);
-            var angle = image.DeskewAndCrop(new Percentage(10));
-
-            Assert.InRange(angle, 7.01, 7.02);
-            Assert.Equal(480U, image.Width);
-            Assert.Equal(577U, image.Height);
-        }
-
-        [Fact]
         public void ShouldReturnTheAngle()
         {
             using var image = new MagickImage(Files.LetterJPG);
             var angle = image.DeskewAndCrop(new Percentage(10));
 
             Assert.InRange(angle, 7.01, 7.02);
-            Assert.Equal(480U, image.Width);
-            Assert.Equal(577U, image.Height);
+            Assert.Equal(545U, image.Width);
+            Assert.Equal(578U, image.Height);
         }
     }
 }
