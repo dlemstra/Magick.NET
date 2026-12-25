@@ -31,7 +31,7 @@ internal sealed class EndianReader
 
     public bool Seek(uint index)
     {
-        if (index >= _data.Length)
+        if (index > _data.Length)
             return false;
 
         Index = index;
@@ -41,7 +41,7 @@ internal sealed class EndianReader
 
     public bool Skip(uint value)
     {
-        if (Index + value >= _data.Length)
+        if (Index + value > _data.Length)
             return false;
 
         Index += value;

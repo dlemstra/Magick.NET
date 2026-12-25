@@ -13,19 +13,19 @@ public partial class EndianReaderTests
         [Fact]
         public void ShouldReturnFalseWhenIndexIsTooHigh()
         {
-            var reader = new EndianReader(new byte[] { 0 });
+            var reader = new EndianReader([0]);
 
-            var result = reader.Seek(1);
+            var result = reader.Seek(2);
             Assert.False(result);
         }
 
         [Fact]
         public void ShouldChangeTheIndex()
         {
-            var reader = new EndianReader(new byte[] { 0, 0, 0 });
+            var reader = new EndianReader([0, 0, 0]);
 
-            reader.Seek(2);
-            Assert.Equal(2U, reader.Index);
+            reader.Seek(3);
+            Assert.Equal(3U, reader.Index);
         }
     }
 }
