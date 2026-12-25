@@ -53,7 +53,7 @@ internal static class ColorAssert
         Assert.NotNull(actual);
 
         if (notExpected.R == actual.R && notExpected.G == actual.G && notExpected.B == actual.B && notExpected.A == actual.A)
-            throw new XunitException("Colors are the same (" + actual.ToString() + ")" + messageSuffix);
+            throw new XunitException($"Colors are the same ({actual.ToString().ToLowerInvariant()}){messageSuffix}");
     }
 
     public static void NotEqual(IMagickColor<QuantumType> notExpected, IMagickImage<QuantumType> image, int x, int y)
@@ -79,7 +79,7 @@ internal static class ColorAssert
 #endif
 
         if (actual < expected - delta || actual > expected + delta)
-            throw new XunitException(channel + " is not equal (" + expectedColor.ToString() + " != " + actualColor.ToString() + ") (" + expected + " != " + actual + ") " + messageSuffix);
+            throw new XunitException($"{channel} is not equal ({expectedColor.ToString().ToLowerInvariant()} != {actualColor.ToString().ToLowerInvariant()}) ({expected} != {actual}) {messageSuffix}");
     }
 
     private static void NotEqual(IMagickColor<QuantumType> expected, IPixel<QuantumType> actual, string messageSuffix)
