@@ -13,7 +13,7 @@ public partial class EndianReaderTests
         [Fact]
         public void ShouldReturnNullWhenBufferIsNotLongEnough()
         {
-            var reader = new EndianReader(new byte[1] { 0 });
+            var reader = new EndianReader([0]);
 
             var result = reader.ReadShort();
 
@@ -23,7 +23,7 @@ public partial class EndianReaderTests
         [Fact]
         public void ShouldReadShortBigEndian()
         {
-            var reader = new EndianReader(new byte[2] { 178, 164 });
+            var reader = new EndianReader([178, 164]);
 
             var result = reader.ReadShort();
 
@@ -33,7 +33,7 @@ public partial class EndianReaderTests
         [Fact]
         public void ShouldReadShortLittleEndian()
         {
-            var reader = new EndianReader(new byte[2] { 164, 178 });
+            var reader = new EndianReader([164, 178]);
             reader.IsLittleEndian = true;
 
             var result = reader.ReadShort();
@@ -44,7 +44,7 @@ public partial class EndianReaderTests
         [Fact]
         public void ShouldChangeTheIndex()
         {
-            var reader = new EndianReader(new byte[2] { 0, 0 });
+            var reader = new EndianReader([0, 0]);
 
             reader.ReadShort();
 
