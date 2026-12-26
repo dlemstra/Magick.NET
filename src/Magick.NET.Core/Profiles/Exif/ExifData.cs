@@ -7,6 +7,8 @@ namespace ImageMagick;
 
 internal sealed class ExifData
 {
+    public byte[]? ThumbnailData { get; set; }
+
     public uint ThumbnailLength { get; set; }
 
     public uint ThumbnailOffset { get; set; }

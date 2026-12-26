@@ -64,6 +64,13 @@ public interface IExifProfile : IImageProfile
     void Rewrite();
 
     /// <summary>
+    /// Sets the thumbnail in the exif profile, the image will be stored in the <see cref="MagickFormat.Jpeg"/>
+    /// format. The size of the exif profile in a jpeg file is limited to 64KB so this should be a small image.
+    /// </summary>
+    /// <param name="image">The image to use as the thumbnail.</param>
+    void SetThumbnail(IMagickImage image);
+
+    /// <summary>
     /// Sets the value of the specified tag.
     /// </summary>
     /// <param name="tag">The tag of the exif value.</param>

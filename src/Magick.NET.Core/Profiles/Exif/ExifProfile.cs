@@ -88,6 +88,11 @@ public sealed class ExifProfile : ImageProfile, IExifProfile
         get
         {
             InitializeValues();
+
+            // The offset depends on the values that will be written before the thumbnail.
+            if (_data.ThumbnailData is not null)
+                UpdateData();
+
             return _data.ThumbnailOffset;
         }
     }
@@ -129,6 +134,7 @@ public sealed class ExifProfile : ImageProfile, IExifProfile
         // The values need to be initialized to make sure the thumbnail is not written.
         InitializeValues();
 
+        _data.ThumbnailData = null;
         _data.ThumbnailLength = 0;
         _data.ThumbnailOffset = 0;
     }
@@ -163,6 +169,21 @@ public sealed class ExifProfile : ImageProfile, IExifProfile
     {
         InitializeValues();
         UpdateData();
+    }
+
+    /// <summary>
+    /// Sets the thumbnail in the exif profile, the image will be stored in the <see cref="MagickFormat.Jpeg"/>
+    /// format. The size of the exif profile in a jpeg file is limited to 64KB so this should be a small image.
+    /// </summary>
+    /// <param name="image">The image to use as the thumbnail.</param>
+    public void SetThumbnail(IMagickImage image)
+    {
+        Throw.IfNull(image);
+
+        InitializeValues();
+
+        _data.ThumbnailData = image.ToByteArray(MagickFormat.Jpeg);
+        _data.ThumbnailLength = (uint)_data.ThumbnailData.Length;
     }
 
     /// <summary>
@@ -203,14 +224,14 @@ public sealed class ExifProfile : ImageProfile, IExifProfile
             return;
         }
 
-        if (_data.Values.Count == 0)
+        if (_data.Values.Count == 0 && _data.ThumbnailData is null)
         {
             SetData(null);
             return;
         }
 
         var writer = new ExifWriter(AllowedIfds);
-        SetData(writer.Write(_data.Values));
+        SetData(writer.Write(_data));
     }
 
     [MemberNotNull(nameof(_data))]
