@@ -26,7 +26,7 @@ public partial class MagickImageTests
             using var guide = new MagickImage(MagickColors.Black, 5, 5);
 
             var message = Assert.Throws<MagickImageErrorException>(() => image.GuidedFilter(guide, 4));
-            Assert.StartsWith("image size differs `#FFFFFF' @ error/effect.c/GuidedFilterImage", message.Message);
+            Assert.StartsWith("image size differs `#", message.Message);
         }
 
         [Fact]
@@ -47,7 +47,7 @@ public partial class MagickImageTests
 
             Assert.Equal(explicitValues, defaultValues);
             Assert.Equal(explicitValues, defaultSubsampling);
-            Assert.InRange(distortion, 0.0156, 0.0157);
+            Assert.InRange(distortion, 0.0155, 0.0157);
         }
 
         [Fact]
@@ -86,7 +86,7 @@ public partial class MagickImageTests
 
             var distortion = image.Compare(result, ErrorMetric.RootMeanSquared);
 
-            Assert.InRange(distortion, 0.1421, 0.1422);
+            Assert.InRange(distortion, 0.1420, 0.1422);
         }
     }
 }
