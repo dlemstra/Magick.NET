@@ -3322,6 +3322,81 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         => _nativeInstance.Grayscale(method);
 
     /// <summary>
+    /// Applies an edge-preserving guided filter using the image as its own guide.
+    /// </summary>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    public void GuidedFilter(double radius)
+    {
+        using var mutator = new Mutator(_nativeInstance);
+        mutator.GuidedFilter(radius);
+    }
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the image as its own guide.
+    /// </summary>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    public void GuidedFilter(double radius, double epsilon)
+    {
+        using var mutator = new Mutator(_nativeInstance);
+        mutator.GuidedFilter(radius, epsilon);
+    }
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the image as its own guide.
+    /// </summary>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <param name="subsampling">The subsampling factor; 1 computes the exact filter.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    public void GuidedFilter(double radius, double epsilon, uint subsampling)
+    {
+        using var mutator = new Mutator(_nativeInstance);
+        mutator.GuidedFilter(radius, epsilon, subsampling);
+    }
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the specified guide image.
+    /// </summary>
+    /// <param name="guideImage">The guide image, which must have the same dimensions as the image.</param>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    public void GuidedFilter(IMagickImage guideImage, double radius)
+    {
+        using var mutator = new Mutator(_nativeInstance);
+        mutator.GuidedFilter(guideImage, radius);
+    }
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the specified guide image.
+    /// </summary>
+    /// <param name="guideImage">The guide image, which must have the same dimensions as the image.</param>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    public void GuidedFilter(IMagickImage guideImage, double radius, double epsilon)
+    {
+        using var mutator = new Mutator(_nativeInstance);
+        mutator.GuidedFilter(guideImage, radius, epsilon);
+    }
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the specified guide image.
+    /// </summary>
+    /// <param name="guideImage">The guide image, which must have the same dimensions as the image.</param>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <param name="subsampling">The subsampling factor; 1 computes the exact filter.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    public void GuidedFilter(IMagickImage guideImage, double radius, double epsilon, uint subsampling)
+    {
+        using var mutator = new Mutator(_nativeInstance);
+        mutator.GuidedFilter(guideImage, radius, epsilon, subsampling);
+    }
+
+    /// <summary>
     /// Gets a value indicating whether a profile with the specified name already exists on the image.
     /// </summary>
     /// <param name="name">The name of the profile.</param>

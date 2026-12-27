@@ -463,6 +463,9 @@ public partial class MagickImage
         public partial void Grayscale(PixelIntensityMethod method);
 
         [Throws]
+        public partial IntPtr GuidedFilter(IMagickImage? guideImage, double radius, double epsilon, nuint subsampling);
+
+        [Throws]
         public partial void HaldClut(IMagickImage image, Channels channels);
 
         public partial bool HasChannel(PixelChannel channel);

@@ -590,6 +590,57 @@ public interface IMagickImageCreateOperations
     void GaussianBlur(double radius, double sigma, Channels channels);
 
     /// <summary>
+    /// Applies an edge-preserving guided filter using the image as its own guide.
+    /// </summary>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    void GuidedFilter(double radius);
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the image as its own guide.
+    /// </summary>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    void GuidedFilter(double radius, double epsilon);
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the image as its own guide.
+    /// </summary>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <param name="subsampling">The subsampling factor; 1 computes the exact filter.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    void GuidedFilter(double radius, double epsilon, uint subsampling);
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the specified guide image.
+    /// </summary>
+    /// <param name="guideImage">The guide image, which must have the same dimensions as the image.</param>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    void GuidedFilter(IMagickImage guideImage, double radius);
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the specified guide image.
+    /// </summary>
+    /// <param name="guideImage">The guide image, which must have the same dimensions as the image.</param>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    void GuidedFilter(IMagickImage guideImage, double radius, double epsilon);
+
+    /// <summary>
+    /// Applies an edge-preserving guided filter using the specified guide image.
+    /// </summary>
+    /// <param name="guideImage">The guide image, which must have the same dimensions as the image.</param>
+    /// <param name="radius">The box window radius in pixels.</param>
+    /// <param name="epsilon">The regularization in normalized intensity units squared.</param>
+    /// <param name="subsampling">The subsampling factor; 1 computes the exact filter.</param>
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
+    void GuidedFilter(IMagickImage guideImage, double radius, double epsilon, uint subsampling);
+
+    /// <summary>
     /// Identifies lines in the image.
     /// </summary>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>

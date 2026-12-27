@@ -336,6 +336,28 @@ public partial class MagickImage
         public void GaussianBlur(double radius, double sigma, Channels channels)
             => SetResult(NativeMagickImage.GaussianBlur(radius, sigma, channels));
 
+        public void GuidedFilter(double radius)
+            => GuidedFilter(radius, 0.01);
+
+        public void GuidedFilter(double radius, double epsilon)
+            => GuidedFilter(radius, epsilon, 1);
+
+        public void GuidedFilter(double radius, double epsilon, uint subsampling)
+            => SetResult(NativeMagickImage.GuidedFilter(null, radius, epsilon, subsampling));
+
+        public void GuidedFilter(IMagickImage guideImage, double radius)
+            => GuidedFilter(guideImage, radius, 0.01);
+
+        public void GuidedFilter(IMagickImage guideImage, double radius, double epsilon)
+            => GuidedFilter(guideImage, radius, epsilon, 1);
+
+        public void GuidedFilter(IMagickImage guideImage, double radius, double epsilon, uint subsampling)
+        {
+            Throw.IfNull(guideImage);
+
+            SetResult(NativeMagickImage.GuidedFilter(guideImage, radius, epsilon, subsampling));
+        }
+
         public void HoughLine()
             => HoughLine(0, 0, 40);
 
