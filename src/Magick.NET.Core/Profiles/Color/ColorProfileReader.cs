@@ -92,12 +92,14 @@ internal sealed class ColorProfileReader
         if (offset is null || length is null)
             return null;
 
-        var originalIndex = _reader.Index;
-
-        if (!_reader.Seek(offset.Value))
+        if (length.Value < 4)
             return null;
 
-        var value = ReadTagValue(length.Value);
+        var originalIndex = _reader.Index;
+
+        string? value = null;
+        if (_reader.Seek(offset.Value))
+            value = ReadTagValue(length.Value);
 
         _reader.Seek(originalIndex);
 
@@ -108,7 +110,7 @@ internal sealed class ColorProfileReader
         => _reader.ReadString(4) switch
         {
             "desc" => ReadTextDescriptionTypeValue(),
-            "text" => ReadTextTypeValue(length),
+            "text" => ReadTextTypeValue(length - 4),
             _ => null,
         };
 
@@ -126,9 +128,9 @@ internal sealed class ColorProfileReader
 
     private string? ReadTextTypeValue(uint length)
     {
-        if (!_reader.Skip(4))
+        if (length < 4 || !_reader.Skip(4))
             return null;
 
-        return _reader.ReadString(length);
+        return _reader.ReadString(length - 4);
     }
 }
